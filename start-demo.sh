@@ -25,6 +25,7 @@ fi
 
 docker_args=(
   run
+  --rm
   --name "$CONTAINER_NAME"
   -p "${BACKEND_PORT}:8080"
   -p "${FRONTEND_PORT}:3000"
