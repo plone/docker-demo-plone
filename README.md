@@ -10,8 +10,36 @@ The image reuses official images and merges them for local demo/development use.
 ## Build
 
 ```bash
-docker build -t demo-plone:codex-fixed .
+docker build -t demo-plone:latest .
 ```
+
+`volto-demo` includes `@kitconcept/volto-light-theme` by default.
+
+Build with additional Volto addons from npm (example):
+
+```bash
+docker build \
+  --build-arg VOLTO_EXTRA_ADDONS='@kitconcept/volto-button-block' \
+  -t demo-plone:latest .
+```
+
+The local monorepo frontend addon lives at `frontend/addons/volto-demo` and is
+always installed into the frontend image.
+
+## Make shortcuts
+
+```bash
+make rebuild
+```
+
+`make rebuild` stops/removes the `demo-plone` container, removes the local
+`demo-plone:latest` image, then rebuilds it.
+
+```bash
+make start
+```
+
+`make start` runs the container in the foreground via `start-demo.sh`.
 
 ## Start (foreground)
 
@@ -23,11 +51,11 @@ What the script does:
 
 - Starts backend on `http://localhost:8080`
 - Starts frontend on `http://localhost:3000`
-- Uses named volume `plone-data` for persistent backend data
+- Uses named volume `demo-plone-data` for persistent backend data
 - Runs in the foreground
 - Uses `docker run --rm`, so interrupting (`Ctrl+C`) stops and removes the container automatically
 
-`plone-data` is not removed on stop.
+`demo-plone-data` is not removed on stop.
 
 ## Stop
 
@@ -55,5 +83,5 @@ BACKEND_PORT=18080 FRONTEND_PORT=13000 ./start-demo.sh
 ## Remove persisted data (optional)
 
 ```bash
-docker volume rm plone-data
+docker volume rm demo-plone-data
 ```

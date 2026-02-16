@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-IMAGE="${IMAGE:-demo-plone:codex-fixed}"
+IMAGE="${IMAGE:-demo-plone:latest}"
 CONTAINER_NAME="${CONTAINER_NAME:-demo-plone}"
-DATA_VOLUME="${DATA_VOLUME:-plone-data}"
+DATA_VOLUME="${DATA_VOLUME:-demo-plone-data}"
 BACKEND_PORT="${BACKEND_PORT:-8080}"
 FRONTEND_PORT="${FRONTEND_PORT:-3000}"
 SITE_ID="${SITE_ID:-Plone}"
